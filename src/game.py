@@ -36,7 +36,7 @@ class Game:
                 self.running = False
 
     def update(self, dt):
-        self.player.update(dt)
+        self.player.update(dt, self.world.obstacles)
         self.camera.update(self.player)
 
     def draw(self):

@@ -8,6 +8,20 @@ class World:
         self.width = WORLD_WIDTH
         self.height = WORLD_HEIGHT
 
+        self.obstacles = [
+            {
+                "rect": pygame.Rect(500, 500, 100, 100),
+                "solid": True
+            },
+            {
+                "rect": pygame.Rect(800, 600, 150, 100),
+                "solid": True
+            },
+            {
+                "rect": pygame.Rect(1200, 900, 200, 120),
+                "solid": True
+            }
+        ]
     def draw(self, screen, camera):
         grid_size = 64
         grid_color = (90, 100, 90)
@@ -32,4 +46,17 @@ class World:
                 (screen.get_width(), screen_y)
             )
         
-        
+        for obstacles in self.obstacles:
+            if not obstacles["solid"]:
+                continue
+
+            obstacles_screen_rect = camera.apply(
+                obstacles["rect"]
+            )
+
+            pygame.draw.rect(
+                screen,
+                (130, 130, 140),
+                obstacles_screen_rect
+            )
+            
