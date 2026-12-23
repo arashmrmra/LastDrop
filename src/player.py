@@ -3,7 +3,9 @@ import pygame
 from settings import (
     PLAYER_SIZE,
     PLAYER_SPEED,
-    PLAYER_COLOR
+    PLAYER_COLOR,
+    WORLD_WIDTH,
+    WORLD_HEIGHT
 )
 
 class Player:
@@ -38,6 +40,9 @@ class Player:
 
         self.position += direction * PLAYER_SPEED * dt
 
+        self.position.x = max(0, min(self.position.x, WORLD_WIDTH - PLAYER_SIZE))
+        self.position.y = max(0, min(self.position.y, WORLD_HEIGHT - PLAYER_SIZE))
+    
         self.rect.topleft = (
             round(self.position.x),
             round(self.position.y)
