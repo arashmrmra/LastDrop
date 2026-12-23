@@ -10,6 +10,8 @@ from settings import (
 )
 from src.player import Player
 from src.camera import Camera
+from src.world  import World
+
 class Game:
     def __init__(self):
         pygame.init()
@@ -17,6 +19,8 @@ class Game:
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
         pygame.display.set_caption(WINDOW_TITLE)
+
+        self.world = World()
 
         self.player = Player(100, 100)
 
@@ -38,30 +42,11 @@ class Game:
     def draw(self):
         self.screen.fill(BACKGROUND_COLOR)
 
-        # Draw vertical grid lines
-        for x in range(0, 2000, 64):
-            screen_x = round(x - self.camera.offset.x)
+        self.world.draw(self.screen, self.camera)
 
-            pygame.draw.line(
-                self.screen,
-                (90, 100, 90),
-                (screen_x, 0),
-                (screen_x, HEIGHT)
-            )
-
-        # Draw horizontal grid lines
-        for y in range(0, 2000, 64):
-            screen_y = round(y - self.camera.offset.y)
-
-            pygame.draw.line(
-                self.screen,
-                (90, 100, 90),
-                (0, screen_y),
-                (WIDTH, screen_y)
-            )
-
-        # Draw player
-        player_screen_rect = self.camera.apply(self.player.rect)
+        player_screen_rect = self.camera.apply(
+            self.player.rect
+        )
 
         pygame.draw.rect(
             self.screen,
