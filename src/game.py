@@ -7,6 +7,7 @@ from settings import (
     WINDOW_TITLE,
     BACKGROUND_COLOR
 )
+from src.player import Player
 
 class Game:
     def __init__(self):
@@ -15,6 +16,8 @@ class Game:
         self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
         pygame.display.set_caption(WINDOW_TITLE)
+
+        self.player = Player(100, 100)
 
         self.clock = pygame.time.Clock()
         
@@ -26,10 +29,12 @@ class Game:
                 self.running = False
 
     def update(self, dt):
-        pass
+        self.player.update(dt)
 
     def draw(self):
         self.screen.fill(BACKGROUND_COLOR)
+
+        self.player.draw(self.screen)
 
         pygame.display.flip()
     
