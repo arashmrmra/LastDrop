@@ -1,0 +1,8 @@
+WIDTH  = 960
+HEIGHT = 640
+
+FPS = 60
+
+WINDOW_TITLE = "Last Drop"
+
+BACKGROUND_COLOR = (45, 55, 48)
